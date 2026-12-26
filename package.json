@@ -1,0 +1,17 @@
+{
+  "name": "analisador-seo",
+  "version": "1.0.0",
+  "description": "Cole o HTML de uma página e receba uma nota de SEO com o que corrigir.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node servidor.js",
+    "test": "node --test testes/*.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}
