@@ -30,7 +30,7 @@ As faixas de tamanho e os pesos são escolhas deste projeto, baseadas em recomen
 
 ## Como rodar
 
-Precisa do [Node.js](https://nodejs.org) 22 ou mais novo.
+Precisa do [Node.js](https://nodejs.org) 22.13 ou mais novo.
 
 ```
 npm start
