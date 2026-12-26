@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analisador de SEO: descubra o que corrigir na página</title>
+  <meta name="description" content="Cole o HTML de uma página e veja a nota de SEO, com o que corrigir no título, na descrição, nos cabeçalhos e nas imagens.">
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script type="module" src="js/tela.js"></script>
+</head>
+<body>
+  <header class="topo">
+    <h1>Analisador de SEO</h1>
+    <p>Cole o HTML da sua página. Ela volta corrigida, com nota e tudo.</p>
+  </header>
+
+  <main>
+    <form class="folha entrada" id="formulario">
+      <div class="entrada-topo">
+        <label for="html">HTML da página</label>
+        <div class="atalhos">
+          <button type="button" class="link" data-exemplo="problemas">Exemplo com problemas</button>
+          <button type="button" class="link" data-exemplo="corrigido">Exemplo corrigido</button>
+          <button type="button" class="link" id="abrir">Abrir arquivo</button>
+          <input type="file" id="arquivo" accept=".html,.htm,text/html" hidden>
+        </div>
+      </div>
+
+      <div class="editor">
+        <div class="margem" aria-hidden="true"><pre id="numeros">1</pre></div>
+        <textarea id="html" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off"
+          aria-describedby="privacidade erro"
+          placeholder="No navegador, abra a página, aperte Ctrl+U, copie tudo e cole aqui."></textarea>
+      </div>
+
+      <p class="erro" id="erro" role="alert"></p>
+      <div class="entrada-fim">
+        <button type="submit" class="principal">Corrigir página</button>
+        <p id="privacidade">O HTML não sai do seu navegador.</p>
+      </div>
+    </form>
+
+    <section class="folha resultado" id="resultado" aria-labelledby="titulo-resultado">
+      <div id="vazio">
+        <h2>A correção aparece aqui</h2>
+        <p>São 13 verificações em cinco assuntos:</p>
+        <ul class="assuntos">
+          <li><strong>Título</strong> existe, é único e tem bom tamanho</li>
+          <li><strong>Descrição</strong> resume a página sem ser cortada</li>
+          <li><strong>Cabeçalhos</strong> um h1 e os outros em ordem</li>
+          <li><strong>Imagens</strong> texto alternativo e dimensões</li>
+          <li><strong>Página</strong> idioma, celular e permissão para aparecer na busca</li>
+        </ul>
+      </div>
+
+      <div id="correcao" hidden>
+        <div class="cabecalho-nota">
+          <div>
+            <h2 id="titulo-resultado" tabindex="-1">Correção</h2>
+            <p id="comentario"></p>
+          </div>
+          <p class="nota">
+            <svg viewBox="0 0 160 120" aria-hidden="true">
+              <path pathLength="1" d="M121 20C92 4 42 8 22 36 3 64 22 104 74 110c47 5 78-20 76-54C148 25 104 6 58 17"/>
+            </svg>
+            <span><span class="so-leitor">Nota </span><b id="nota"></b><span class="so-leitor"> de 100</span></span>
+          </p>
+        </div>
+
+        <p class="aviso" id="desatualizado" hidden>O HTML mudou depois desta correção. Corrija de novo para atualizar.</p>
+        <div id="avisos"></div>
+
+        <dl class="boletim" id="boletim"></dl>
+
+        <section>
+          <h3 id="titulo-correcoes">O que corrigir</h3>
+          <ol class="correcoes" id="correcoes"></ol>
+        </section>
+
+        <section>
+          <h3>Como pode aparecer na busca</h3>
+          <div class="previa">
+            <p class="previa-endereco" id="previa-endereco"></p>
+            <p class="previa-titulo" id="previa-titulo"></p>
+            <p class="previa-descricao" id="previa-descricao"></p>
+          </div>
+        </section>
+
+        <details>
+          <summary id="titulo-acertos"></summary>
+          <ul class="acertos" id="acertos"></ul>
+        </details>
+
+        <button type="button" class="secundario" id="copiar">Copiar correção</button>
+        <span id="copiado" role="status"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>As faixas de tamanho são recomendações práticas. Os buscadores não publicam limites oficiais nem garantem posição.</p>
+  </footer>
+</body>
+</html>
